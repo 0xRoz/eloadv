@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EloADV | Demonstração</title>
+  <link rel="stylesheet" href="/assets/eloadv.css">
+  <script src="/assets/eloadv.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" data-view="overview">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Elo<span class="brand-accent">ADV</span></span>
+      </a>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-link" type="button" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Visão geral</button>
+        <button class="nav-link" type="button" data-view="channels"><span aria-hidden="true">≋</span> Canais</button>
+        <button class="nav-link" type="button" data-view="pairing"><span aria-hidden="true">↔</span> Pareamento</button>
+        <button class="nav-link" type="button" data-view="auth"><span aria-hidden="true">◇</span> Solicitações Auth</button>
+        <button class="nav-link" type="button" data-view="check"><span aria-hidden="true">✓</span> Consultar Check</button>
+      </nav>
+      <div class="side-footer">
+        <p><span class="demo-dot" aria-hidden="true"></span> Ambiente de demonstração</p>
+        <button class="text-button" id="reset-demo" type="button" disabled>Reiniciar cenário</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <span>Central de verificação</span>
+        <div class="role-picker">
+          <span id="role-label">Perfil de teste</span>
+          <div class="segmented" role="group" aria-labelledby="role-label">
+            <button type="button" data-role="lawyer" aria-pressed="true" disabled>Advogado</button>
+            <button type="button" data-role="client" aria-pressed="false" disabled>Cliente</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main">
+        <div class="page-heading">
+          <h1 id="page-title" tabindex="-1">Visão geral</h1>
+          <p id="page-description">Cadastre canais fictícios e acompanhe verificações e solicitações.</p>
+        </div>
+        <noscript><p class="notice error">Ative o JavaScript do navegador para usar a demonstração.</p></noscript>
+        <p class="notice" id="notice" role="status" aria-atomic="true" hidden></p>
+
+        <section id="overview" class="screen">
+          <div class="summary" id="summary" aria-label="Resumo do cenário">
+            <p>Carregando a demonstração…</p>
+          </div>
+          <div class="overview-grid">
+            <article class="card check-feature">
+              <h2>Confira um canal</h2>
+              <p>Use a OAB e o número fictícios para consultar o registro de demonstração.</p>
+              <dl class="example">
+                <div><dt>OAB / UF</dt><dd>DEMO-1001 / SP</dd></div>
+                <div><dt>Número de teste</dt><dd>+55 (00) 00000-0001</dd></div>
+              </dl>
+              <button type="button" class="button light" data-view="check">Consultar Check</button>
+            </article>
+            <article class="card next-feature">
+              <h2 id="next-title">Teste a confirmação</h2>
+              <p id="next-description">Pareie um cliente fictício para solicitar e responder a um Auth.</p>
+              <button type="button" class="button secondary" id="next-pairing" data-view="pairing">Abrir pareamento</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="channels" class="screen" hidden>
+          <div class="columns">
+            <article class="card">
+              <h2>Canais do advogado</h2>
+              <p class="support" id="registration"></p>
+              <div class="record-list" id="channel-list"></div>
+            </article>
+            <div class="stack">
+              <article class="card">
+                <h2>Adicionar canal</h2>
+                <form id="channel-form" class="stack">
+                  <label for="channel-number">Número fictício</label>
+                  <input id="channel-number" name="number" type="tel" value="+55 (00) 00000-0002" maxlength="32" required aria-describedby="channel-example" autocomplete="off">
+                  <p class="field-help" id="channel-example">Altere os quatro últimos dígitos para criar outro canal de teste.</p>
+                  <button type="submit" class="button">Cadastrar canal</button>
+                </form>
+              </article>
+              <article class="card emergency">
+                <h2>Modo de emergência</h2>
+                <p>Suspenda os canais do cenário imediatamente.</p>
+                <button type="button" id="suspend-all" class="button danger">Suspender todos</button>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="pairing" class="screen" hidden>
+          <article id="pairing-card" class="card narrow"></article>
+        </section>
+
+        <section id="auth" class="screen" hidden>
+          <div id="client-auth-form" hidden>
+            <article class="card narrow">
+              <h2>Nova solicitação</h2>
+              <form id="auth-form" class="stack">
+                <label for="auth-number">Número fictício a confirmar</label>
+                <input id="auth-number" name="number" type="tel" value="+55 (00) 00000-0001" maxlength="32" required autocomplete="off">
+                <button type="submit" class="button">Solicitar Auth</button>
+              </form>
+            </article>
+          </div>
+          <article class="card">
+            <div class="section-heading">
+              <h2 id="auth-list-title">Solicitações recebidas</h2>
+              <button type="button" id="refresh-auth" class="button secondary">Atualizar</button>
+            </div>
+            <div class="record-list" id="auth-list"></div>
+          </article>
+        </section>
+
+        <section id="check" class="screen" hidden>
+          <div class="columns">
+            <article class="card">
+              <h2>Dados da consulta</h2>
+              <form id="check-form" class="stack">
+                <div class="input-row">
+                  <div class="field">
+                    <label for="check-registration">OAB de teste</label>
+                    <input id="check-registration" name="registration" value="DEMO-1001" maxlength="9" required autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="check-region">UF</label>
+                    <input id="check-region" name="region" value="SP" maxlength="2" required autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="check-number">Número fictício</label>
+                  <input id="check-number" name="number" type="tel" value="+55 (00) 00000-0001" maxlength="32" required autocomplete="off">
+                </div>
+                <button type="submit" class="button">Verificar canal</button>
+              </form>
+            </article>
+            <article class="card check-output">
+              <h2>Resultado da consulta</h2>
+              <div id="check-result" role="status" aria-atomic="true">
+                <p>O Check indica se o canal consta no registro fictício vigente.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <template id="invite-form">
+    <form class="stack">
+      <label for="invite-code">Código do convite</label>
+      <input id="invite-code" name="code" maxlength="16" minlength="16" required autocomplete="off" spellcheck="false">
+      <button class="button" type="submit">Aceitar convite</button>
+    </form>
+  </template>
+</body>
+</html>
