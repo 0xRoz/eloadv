@@ -1,12 +1,14 @@
-# EloADV — Verificação de canais contra o golpe do falso advogado
+# EloADV — Verificação de contatos contra o golpe do falso advogado
 
-O EloADV ajuda advogados e clientes a verificar canais de contato e confirmar comunicações suspeitas. Quem recebe uma mensagem sobre um processo, uma cobrança ou um pedido de Pix pode consultar o número antes de responder, compartilhar dados ou fazer um pagamento.
+O EloADV ajuda a verificar se um número de contato foi autorizado por um advogado. Na jornada do produto, o cliente faz a consulta pelo **WhatsApp**. O advogado se cadastra pelo **aplicativo EloADV**, autoriza seus canais de atendimento e responde a pedidos de confirmação.
 
-No golpe do falso advogado, impostores se passam pelo profissional para abordar clientes por aplicativos como o WhatsApp. O **Check** consulta o cadastro de canais autorizados, e o **Auth** permite pedir uma confirmação ao advogado com quem o cliente tem um vínculo. [Sobre o golpe do falso advogado na OAB](https://www.oab.org.br/util/print/63317?print=Noticia)
+![Ilustração do EloADV com a consulta do cliente no WhatsApp e o cadastro profissional do advogado no aplicativo](docs/images/eloadv-whatsapp-e-app.jpg)
 
-## Check — Consulta de canais autorizados
+*Ilustração dos fluxos do cliente e do advogado no EloADV.*
 
-A consulta é aberta. Ela combina o número que entrou em contato, a inscrição do advogado na OAB e a UF de registro. A resposta mostra apenas a situação daquele canal no registro do EloADV.
+## Cliente — consulta Check pelo WhatsApp
+
+Ao receber uma mensagem sobre um processo, uma cobrança ou um pedido de Pix, a pessoa abre a conversa com o EloADV no WhatsApp e escolhe **Check**. Ela informa o número que entrou em contato, a inscrição do advogado na OAB e a UF de registro. O bot retorna apenas a situação daquele número antes que a pessoa decida responder, compartilhar dados ou fazer um pagamento. [Orientações da OAB sobre o golpe do falso advogado](https://www.oab.org.br/noticia/63063/oab-lanca-campanha-nacional-e-plataforma-de-verificacao-contra-golpe-do-falso-advogado)
 
 | Resultado | O que informa |
 | --- | --- |
@@ -14,20 +16,20 @@ A consulta é aberta. Ela combina o número que entrou em contato, a inscrição
 | **Canal não confirmado** | A consulta retornou sem autorização vigente para o número e a OAB/UF informados. |
 | **Não foi possível verificar** | Consulta indisponível ou dados fora do formato aceito. |
 
-![Consulta Check no EloADV com OAB, UF, número e resultado Canal não confirmado](docs/images/eloadv-check-verificacao-de-canal.png)
+O Check é uma consulta aberta. O resultado vem do registro vigente e pode ser obtido enquanto o advogado está offline.
 
-## Auth — Confirmação de uma comunicação
+## Advogado — cadastro e canais no aplicativo
 
-O Auth parte de um vínculo entre advogado e cliente. O advogado gera um convite de uso único, o cliente aceita e o advogado aprova o pareamento. A partir desse vínculo, o cliente pode solicitar a confirmação de um número específico e receber a decisão do advogado.
+O advogado inicia o cadastro no app com CPF e OAB/UF. A identidade profissional exige validação independente. Para cadastrar um canal de atendimento, o advogado confirma o controle do número pelo WhatsApp e autoriza aquele canal no app.
 
-A aprovação exige que o canal de origem corresponda ao número consultado e que o vínculo e a autorização estejam vigentes. Uma origem divergente encerra o pedido como **inconclusivo**. Cada solicitação tem prazo e cada decisão vale para aquele pedido. Quando o resultado é **confirmado**, o cliente vê o número, a plataforma, o horário e a validade da confirmação.
+Se um número for perdido ou comprometido, o advogado pode suspender aquele canal ou todos os canais de atendimento no app. O Check passa a refletir a suspensão, e as confirmações Auth vinculadas ao canal suspenso perdem a validade.
 
-![Solicitações Auth no EloADV com um contato confirmado e outro inconclusivo](docs/images/eloadv-auth-confirmacao-de-contato.png)
+## Auth — confirmação entre WhatsApp e aplicativo
 
-## Gestão de canais e suspensão de emergência
+O advogado gera um convite de uso único no app. O cliente aceita o convite pelo WhatsApp, e o advogado confirma o vínculo. Depois do pareamento, o cliente solicita **Auth** para um número específico pelo WhatsApp. O advogado recebe o pedido no aplicativo e decide se confirma ou recusa a comunicação com aquele cliente.
 
-O advogado cadastra e autoriza seus canais de atendimento. Em caso de perda de acesso ou suspeita de comprometimento, pode suspender um número ou todos os canais. O Check passa a refletir a suspensão e as confirmações Auth vinculadas ao canal suspenso perdem a validade.
+A confirmação exige que o canal observado corresponda ao número consultado e que o vínculo e a autorização estejam vigentes. Se a origem divergir, o resultado é inconclusivo. Cada solicitação tem prazo e aceita uma única decisão. O bot entrega o resultado pelo WhatsApp. Quando o contato é confirmado, o cliente recebe o número, a plataforma, o horário da aprovação e até quando ela vale.
 
 ## Arquitetura
 
-O servidor em Rust/Axum aplica as regras de autorização, pareamento e expiração em uma API HTTP. A interface é servida pelo mesmo binário. Os testes cobrem as consultas, o uso único de convites, a correspondência da origem e a invalidação de confirmações. [Referência da API](docs/API.md)
+O núcleo em Rust aplica as regras de consulta, autorização, pareamento e expiração pela API HTTP. Os testes cobrem a suspensão de canais, o uso único de convites, a correspondência da origem e a invalidação de confirmações. [Referência da API](docs/API.md)
