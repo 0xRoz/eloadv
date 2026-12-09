@@ -1,0 +1,8 @@
+.DS_Store
+/target/
+/.env
+/.env.*
+/.tooling/
+**/.gradle/
+**/local.properties
+**/build/
