@@ -1,38 +1,33 @@
-# EloADV
+# EloADV — Verificação de canais contra o golpe do falso advogado
 
-O EloADV é uma ferramenta em desenvolvimento para ajudar a prevenir o golpe do falso advogado. A primeira versão é uma demonstração web de verificação de canais de comunicação entre advogados e clientes.
+O EloADV ajuda advogados e clientes a verificar canais de contato e confirmar comunicações suspeitas. Quem recebe uma mensagem sobre um processo, uma cobrança ou um pedido de Pix pode consultar o número antes de responder, compartilhar dados ou fazer um pagamento.
 
-## Como funciona
+No golpe do falso advogado, impostores se passam pelo profissional para abordar clientes por aplicativos como o WhatsApp. O **Check** consulta o cadastro de canais autorizados, e o **Auth** permite pedir uma confirmação ao advogado com quem o cliente tem um vínculo. [Sobre o golpe do falso advogado na OAB](https://www.oab.org.br/util/print/63317?print=Noticia)
 
-- **Check** consulta um número e uma OAB/UF no registro vigente. A resposta informa se o canal consta como autorizado, se continua sem confirmação ou se a consulta não pôde ser concluída.
-- **Pareamento** vincula o cliente ao advogado. O advogado gera um convite de uso único, o cliente aceita o código e o advogado aprova o vínculo.
-- **Auth** permite ao cliente pareado solicitar uma confirmação sobre um canal específico. O advogado pode confirmar ou recusar o pedido. A resposta mostra os detalhes da confirmação quando o canal consultado coincide com o canal observado e a autorização continua válida.
-- **Gestão de canais** permite cadastrar, autorizar e suspender canais. A suspensão afeta as consultas seguintes e invalida as confirmações associadas ao canal.
+## Check — Consulta de canais autorizados
 
-## Demonstração web
+A consulta é aberta. Ela combina o número que entrou em contato, a inscrição do advogado na OAB e a UF de registro. A resposta mostra apenas a situação daquele canal no registro do EloADV.
 
-O navegador alterna entre os papéis de advogado e cliente no mesmo cenário. A demonstração usa OABs e números fictícios e simula o controle do canal e a origem das mensagens. Cada cenário fica em memória e volta ao estado inicial quando o serviço reinicia.
+| Resultado | O que informa |
+| --- | --- |
+| **Canal autorizado** | O número consta como autorizado para a OAB/UF consultada. |
+| **Canal não confirmado** | A consulta retornou sem autorização vigente para o número e a OAB/UF informados. |
+| **Não foi possível verificar** | Consulta indisponível ou dados fora do formato aceito. |
 
-Com Rust e Cargo 1.100 ou superior, a demonstração pode ser executada localmente.
+![Consulta Check no EloADV com OAB, UF, número e resultado Canal não confirmado](docs/images/eloadv-check-verificacao-de-canal.png)
 
-```sh
-cargo run --locked -p eloadv-api
-```
+## Auth — Confirmação de uma comunicação
 
-O serviço responde em [http://127.0.0.1:8080](http://127.0.0.1:8080). O cenário inicial tem um canal de exemplo, `+55 (00) 00000-0001`, associado à inscrição fictícia `DEMO-1001 / SP`.
+O Auth parte de um vínculo entre advogado e cliente. O advogado gera um convite de uso único, o cliente aceita e o advogado aprova o pareamento. A partir desse vínculo, o cliente pode solicitar a confirmação de um número específico e receber a decisão do advogado.
+
+A aprovação exige que o canal de origem corresponda ao número consultado e que o vínculo e a autorização estejam vigentes. Uma origem divergente encerra o pedido como **inconclusivo**. Cada solicitação tem prazo e cada decisão vale para aquele pedido. Quando o resultado é **confirmado**, o cliente vê o número, a plataforma, o horário e a validade da confirmação.
+
+![Solicitações Auth no EloADV com um contato confirmado e outro inconclusivo](docs/images/eloadv-auth-confirmacao-de-contato.png)
+
+## Gestão de canais e suspensão de emergência
+
+O advogado cadastra e autoriza seus canais de atendimento. Em caso de perda de acesso ou suspeita de comprometimento, pode suspender um número ou todos os canais. O Check passa a refletir a suspensão e as confirmações Auth vinculadas ao canal suspenso perdem a validade.
 
 ## Arquitetura
 
-- `crates/core/` implementa as regras de Check, pareamento e Auth.
-- `crates/api/` expõe a API HTTP com Axum e gerencia as sessões de demonstração.
-- `apps/web/` contém a interface responsiva em HTML, CSS e JavaScript de navegador. Os recursos web são incorporados ao binário Rust.
-
-A próxima etapa inclui um cliente Android nativo em Kotlin e Jetpack Compose. A verificação institucional e a integração real com WhatsApp são etapas futuras. [Referência da API](docs/API.md)
-
-## Validação
-
-```sh
-cargo fmt --all --check
-cargo test --workspace --locked
-cargo clippy --workspace --all-targets --locked -- -D warnings
-```
+O servidor em Rust/Axum aplica as regras de autorização, pareamento e expiração em uma API HTTP. A interface é servida pelo mesmo binário. Os testes cobrem as consultas, o uso único de convites, a correspondência da origem e a invalidação de confirmações. [Referência da API](docs/API.md)
