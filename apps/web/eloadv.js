@@ -2,36 +2,36 @@
 
 const byId = (id) => document.getElementById(id);
 const page = {
-  overview: ["Visão geral", "Cadastre canais fictícios e acompanhe verificações e solicitações."],
-  channels: ["Canais", "Cadastre, autorize e suspenda canais fictícios para consultar pelo Check."],
-  pairing: ["Pareamento", "Vincule os perfis de teste antes de abrir uma solicitação Auth."],
-  auth: ["Solicitações Auth", "Acompanhe pedidos de confirmação de um canal específico."],
-  check: ["Consultar Check", "Consulte a situação de um número fictício pela OAB e UF de teste."],
+  overview: ["Início", "Veja seus números, convites e pedidos de teste."],
+  channels: ["Meus números", "Cadastre ou suspenda seus números de atendimento no teste."],
+  pairing: ["Convites", "O cliente aceita o convite e o advogado aprova."],
+  auth: ["Confirmar conversa", "Peça uma confirmação ou responda a um pedido."],
+  check: ["Conferir número", "Veja se o advogado autorizou esse número."],
 };
 const channelLabels = {
-  pending: ["Aguardando controle", "wait"],
-  observed: ["Controle simulado", "wait"],
+  pending: ["Falta confirmar", "wait"],
+  observed: ["Confirmado no teste", "wait"],
   authorized: ["Autorizado", "good"],
   suspended: ["Suspenso", "stop"],
 };
 const pairingLabels = {
-  unpaired: ["Sem vínculo", ""],
-  invited: ["Convite disponível", "wait"],
-  awaiting_approval: ["Aguardando aprovação", "wait"],
-  paired: ["Pareado", "good"],
-  suspended: ["Vínculo suspenso", "stop"],
+  unpaired: ["Sem convite", ""],
+  invited: ["Convite pronto", "wait"],
+  awaiting_approval: ["Falta aprovar", "wait"],
+  paired: ["Cliente aprovado", "good"],
+  suspended: ["Pedidos suspensos", "stop"],
 };
 const authLabels = {
-  pending: ["Pendente", "wait"],
+  pending: ["Aguardando", "wait"],
   confirmed: ["Confirmado", "good"],
-  rejected: ["Rejeitado", "stop"],
-  expired: ["Expirado", ""],
-  inconclusive: ["Inconclusivo", ""],
+  rejected: ["Recusado", "stop"],
+  expired: ["Prazo acabou", ""],
+  inconclusive: ["Sem confirmação", ""],
 };
 const checkLabels = {
-  authorized: ["Canal autorizado", "O canal consta no registro vigente da demonstração."],
-  unconfirmed: ["Canal não confirmado", "O registro consultado não confirma este canal."],
-  unavailable: ["Não foi possível verificar", "Confira o formato dos dados fictícios ou tente novamente mais tarde."],
+  authorized: ["Número autorizado", "O advogado cadastrou e autorizou esse número no teste."],
+  unconfirmed: ["Número não confirmado", "Fale com o advogado por um número que você já conhece."],
+  unavailable: ["Não foi possível conferir", "Confira os dados e tente de novo."],
 };
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
@@ -86,7 +86,7 @@ function openView(view, focus = false) {
   const [title, description] = page[view];
   byId("page-title").textContent = title;
   byId("page-description").textContent = view === "overview" && demo?.role === "client"
-    ? "Consulte um canal, aceite um convite e acompanhe suas solicitações de teste."
+    ? "Confira um número, aceite um convite ou peça uma confirmação."
     : description;
   document.querySelectorAll(".screen").forEach((screen) => {
     screen.hidden = screen.id !== view;
@@ -102,13 +102,13 @@ async function loadSnapshot(path, options) {
   const response = await fetch(path, options);
   const body = await response.json();
   if (!response.ok) {
-    throw new Error(body.error?.message || "Não foi possível carregar a demonstração.");
+    throw new Error(body.error?.message || "Não foi possível abrir o teste.");
   }
   return body;
 }
 
 function explainError(error) {
-  return error instanceof TypeError ? "A conexão com o servidor foi interrompida. Tente novamente." : error.message;
+  return error instanceof TypeError ? "A conexão caiu. Tente de novo." : error.message;
 }
 
 async function refresh(trigger) {
@@ -119,7 +119,7 @@ async function refresh(trigger) {
   try {
     demo = await loadSnapshot("/api/v1/demo");
     render();
-    if (trigger) notice("Cenário atualizado.");
+    if (trigger) notice("Pedidos atualizados.");
   } catch (error) {
     if (!demo) {
       const retry = button("Tentar novamente", "secondary");
@@ -153,7 +153,7 @@ async function applyAction(action, message, trigger) {
   }
   if (action.action === "reset") currentView = "overview";
   if (["authorize_channel", "suspend_channel", "suspend_all_channels", "reset"].includes(action.action)) {
-    byId("check-result").replaceChildren(element("p", null, "O Check indica se o canal consta no registro fictício vigente."));
+    byId("check-result").replaceChildren(element("p", null, "Preencha os dados e toque em Conferir."));
   }
   render();
   if (trigger && !trigger.isConnected) byId("page-title").focus({ preventScroll: true });
@@ -183,12 +183,12 @@ function renderOverview(lawyer) {
   const pairedStatus = lawyer ? demo.pairing.status : demo.pairing;
   const pending = demo.requests.filter((request) => request.status === "pending").length;
   const metrics = [
-    ["Pareamento", pairingLabels[pairedStatus][0]],
-    ["Solicitações pendentes", pending],
+    ["Convite", pairingLabels[pairedStatus][0]],
+    ["Pedidos sem resposta", pending],
   ];
   if (lawyer) {
     const authorized = demo.channels.filter((channel) => channel.status === "authorized");
-    metrics.unshift(["Canais autorizados", authorized.length]);
+    metrics.unshift(["Números autorizados", authorized.length]);
   }
   const cards = metrics.map(([label, value]) => {
     const card = element("article", "summary-card");
@@ -201,16 +201,16 @@ function renderOverview(lawyer) {
 
   const next = byId("next-pairing");
   if (pairedStatus === "paired") {
-    byId("next-title").textContent = "Teste o Auth";
+    byId("next-title").textContent = "Confirme uma conversa";
     byId("next-description").textContent = lawyer
-      ? "Abra o perfil Cliente para solicitar Auth e volte ao perfil Advogado para responder."
-      : "Solicite uma confirmação do canal e acompanhe a decisão do perfil Advogado.";
-    next.textContent = "Abrir solicitações Auth";
+      ? "Use a opção Cliente para fazer um pedido. Volte a Advogado para responder."
+      : "Peça uma confirmação e veja a resposta do advogado.";
+    next.textContent = "Confirmar conversa";
     next.dataset.view = "auth";
   } else {
-    byId("next-title").textContent = "Teste o pareamento";
-    byId("next-description").textContent = "Gere um convite no perfil Advogado e aceite o código no perfil Cliente.";
-    next.textContent = "Abrir pareamento";
+    byId("next-title").textContent = "Convide um cliente";
+    byId("next-description").textContent = "Crie o convite como advogado. Depois, aceite o código como cliente.";
+    next.textContent = "Abrir convites";
     next.dataset.view = "pairing";
   }
 }
@@ -230,13 +230,13 @@ function renderChannels() {
     const actions = element("div", "actions");
     const channel_id = channel.id;
     if (channel.status === "pending" || channel.status === "suspended") {
-      actions.append(actionButton("Simular controle", { action: "observe_channel", channel_id }, "Controle do canal simulado."));
+      actions.append(actionButton("Testar confirmação", { action: "observe_channel", channel_id }, "Número confirmado no teste."));
     }
     if (channel.status === "observed") {
-      actions.append(actionButton("Autorizar canal", { action: "authorize_channel", channel_id }, "Canal fictício autorizado."));
+      actions.append(actionButton("Autorizar número", { action: "authorize_channel", channel_id }, "Número autorizado no teste."));
     }
     if (channel.status !== "suspended") {
-      actions.append(actionButton("Suspender", { action: "suspend_channel", channel_id }, "Canal suspenso.", "danger"));
+      actions.append(actionButton("Suspender", { action: "suspend_channel", channel_id }, "Número suspenso.", "danger"));
     }
     card.append(actions);
     return card;
@@ -249,21 +249,21 @@ function renderPairing(lawyer) {
   const state = lawyer ? demo.pairing.status : demo.pairing;
   const panel = byId("pairing-card");
   const heading = element("div", "section-heading");
-  heading.append(element("h2", null, "Vínculo de teste"), tag(pairingLabels[state]));
+  heading.append(element("h2", null, "Convite de teste"), tag(pairingLabels[state]));
   panel.replaceChildren(heading);
 
   if (state === "paired") {
-    panel.append(element("p", null, "O cliente está habilitado a solicitar Auth neste cenário."));
-    if (lawyer) panel.append(actionButton("Suspender vínculo", { action: "suspend_pairing" }, "Vínculo suspenso.", "danger"));
+    panel.append(element("p", null, "O cliente já pode pedir uma confirmação."));
+    if (lawyer) panel.append(actionButton("Suspender pedidos", { action: "suspend_pairing" }, "Pedidos suspensos.", "danger"));
     return;
   }
   if (state === "awaiting_approval") {
-    panel.append(element("p", null, "O convite foi aceito. O advogado precisa confirmar o vínculo."));
+    panel.append(element("p", null, "O cliente aceitou o convite. Falta o advogado aprovar."));
     if (lawyer) {
       const actions = element("div", "actions");
       actions.append(
-        actionButton("Aprovar vínculo", { action: "approve_pairing" }, "Cliente pareado no cenário."),
-        actionButton("Suspender vínculo", { action: "suspend_pairing" }, "Vínculo suspenso.", "danger"),
+        actionButton("Aprovar cliente", { action: "approve_pairing" }, "Cliente aprovado no teste."),
+        actionButton("Suspender pedidos", { action: "suspend_pairing" }, "Pedidos suspensos.", "danger"),
       );
       panel.append(actions);
     }
@@ -274,9 +274,9 @@ function renderPairing(lawyer) {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const code = new FormData(form).get("code");
-      applyAction({ action: "redeem_invite", code }, "Convite aceito. Volte ao perfil Advogado para aprovar o vínculo.", event.submitter);
+      applyAction({ action: "redeem_invite", code }, "Convite aceito. Use a opção Advogado para aprovar.", event.submitter);
     });
-    panel.append(element("p", null, "Cole o código gerado no perfil Advogado neste navegador."), form);
+    panel.append(element("p", null, "Cole o código do convite que você criou como advogado."), form);
     return;
   }
   if (demo.pairing.invitation) {
@@ -291,15 +291,15 @@ function renderPairing(lawyer) {
       }
     });
     panel.append(
-      element("p", null, "Copie o código e aceite o convite no perfil Cliente. Válido até " + formattedDate(expires_at) + "."),
+      element("p", null, "Copie o código e aceite o convite como cliente. Use até " + formattedDate(expires_at) + "."),
       element("output", "invite-code", code),
       copy,
     );
   } else {
-    panel.append(element("p", null, "Gere um código de uso único para iniciar o pareamento de teste."));
+    panel.append(element("p", null, "Crie um convite. O código pode ser usado uma vez."));
   }
   panel.append(actionButton(
-    demo.pairing.invitation ? "Gerar novo convite" : "Gerar convite",
+    demo.pairing.invitation ? "Criar outro convite" : "Criar convite",
     { action: "create_invite" },
     "Convite de teste criado.",
   ));
@@ -307,34 +307,34 @@ function renderPairing(lawyer) {
 
 function renderAuth(lawyer) {
   byId("client-auth-form").hidden = lawyer || demo.pairing !== "paired";
-  byId("auth-list-title").textContent = lawyer ? "Solicitações recebidas" : "Minhas solicitações";
+  byId("auth-list-title").textContent = lawyer ? "Pedidos recebidos" : "Meus pedidos";
   const list = byId("auth-list");
   list.replaceChildren();
   if (!lawyer && demo.pairing !== "paired") {
-    list.append(element("p", "empty", "Conclua o pareamento para abrir uma nova solicitação."));
+    list.append(element("p", "empty", "Aceite o convite e espere o advogado aprovar."));
   } else if (!demo.requests.length) {
     list.append(element("p", "empty", lawyer
-      ? "Quando um cliente pareado solicitar Auth, o pedido aparecerá aqui."
-      : "As solicitações que você enviar aparecerão aqui."));
+      ? "Quando um cliente pedir confirmação, você verá o pedido aqui."
+      : "Você ainda não fez um pedido."));
   }
   list.append(...demo.requests.map((request) => renderRequest(request, lawyer)));
 }
 
 function renderRequest(request, lawyer) {
-  const card = record(lawyer ? request.number : "Solicitação " + request.id, authLabels[request.status]);
-  card.append(element("p", null, "Enviada em " + formattedDate(request.created_at)));
+  const card = record(lawyer ? request.number : "Pedido " + request.id, authLabels[request.status]);
+  card.append(element("p", null, "Pedido enviado em " + formattedDate(request.created_at)));
   if (request.status === "pending") {
-    card.append(element("p", null, "Expira em " + formattedDate(request.expires_at)));
+    card.append(element("p", null, "Prazo para responder: " + formattedDate(request.expires_at)));
     if (lawyer) addRequestActions(card, request);
   }
   if (!lawyer && request.footprint) {
     const { number, platform, approved_at, valid_until } = request.footprint;
     const details = element("dl", "footprint");
     details.append(
-      fieldPair("Canal", number),
-      fieldPair("Plataforma", platform + " simulado"),
-      fieldPair("Confirmação", formattedDate(approved_at)),
-      fieldPair("Validade", formattedDate(valid_until)),
+      fieldPair("Número", number),
+      fieldPair("Aplicativo", platform + " de teste"),
+      fieldPair("Confirmada em", formattedDate(approved_at)),
+      fieldPair("Vale até", formattedDate(valid_until)),
     );
     card.append(details);
   }
@@ -345,8 +345,8 @@ function addRequestActions(card, request) {
   const request_id = request.id;
   const actions = element("div", "actions");
   if (request.channel_observed) {
-    card.append(element("p", null, "A origem simulada corresponde ao canal consultado."));
-    actions.append(actionButton("Aprovar Auth", { action: "decide_auth", request_id, decision: "approve" }, "Auth confirmado na demo."));
+    card.append(element("p", null, "O número do teste é o mesmo do pedido."));
+    actions.append(actionButton("Confirmar conversa", { action: "decide_auth", request_id, decision: "approve" }, "Conversa confirmada no teste."));
   } else {
     const channels = demo.channels.filter((channel) => channel.status === "authorized");
     if (channels.length) {
@@ -354,9 +354,9 @@ function addRequestActions(card, request) {
       const select = element("select");
       select.id = "source-" + request_id;
       select.required = true;
-      const label = element("label", null, "Origem da mensagem simulada");
+      const label = element("label", null, "Número que mandou a mensagem no teste");
       label.htmlFor = select.id;
-      const placeholder = element("option", null, "Selecione um canal autorizado");
+      const placeholder = element("option", null, "Escolha um número autorizado");
       placeholder.value = "";
       select.append(placeholder);
       for (const channel of channels) {
@@ -364,19 +364,19 @@ function addRequestActions(card, request) {
         option.value = channel.id;
         select.append(option);
       }
-      const submit = button("Simular mensagem", "secondary");
+      const submit = button("Testar número", "secondary");
       submit.type = "submit";
       form.append(label, select, submit);
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        applyAction({ action: "observe_auth", request_id, channel_id: Number(select.value) }, "Mensagem simulada processada.", event.submitter);
+        applyAction({ action: "observe_auth", request_id, channel_id: Number(select.value) }, "", event.submitter);
       });
       card.append(form);
     } else {
-      card.append(element("p", null, "Autorize um canal para simular a origem da mensagem."));
+      card.append(element("p", null, "Autorize um número para continuar o teste."));
     }
   }
-  actions.append(actionButton("Recusar Auth", { action: "decide_auth", request_id, decision: "reject" }, "Solicitação recusada.", "danger"));
+  actions.append(actionButton("Recusar pedido", { action: "decide_auth", request_id, decision: "reject" }, "Pedido recusado.", "danger"));
   card.append(actions);
 }
 
@@ -393,7 +393,7 @@ byId("check-form").addEventListener("submit", async (event) => {
   const output = byId("check-result");
   const submit = event.submitter;
   submit.disabled = true;
-  output.replaceChildren(element("p", null, "Verificando…"));
+  output.replaceChildren(element("p", null, "Conferindo…"));
   const fields = Object.fromEntries(new FormData(event.currentTarget));
   let result = "unavailable";
   try {
@@ -426,15 +426,15 @@ document.addEventListener("click", (event) => {
   }
 });
 
-handleNumberForm("channel-form", "add_channel", "Canal cadastrado. Simule o controle para autorizar.");
-handleNumberForm("auth-form", "request_auth", "Solicitação enviada ao perfil Advogado.");
+handleNumberForm("channel-form", "add_channel", "Número cadastrado. Confirme que ele é seu no teste.");
+handleNumberForm("auth-form", "request_auth", "Pedido enviado ao advogado no teste.");
 byId("refresh-auth").addEventListener("click", (event) => refresh(event.currentTarget));
 byId("reset-demo").addEventListener("click", (event) => {
-  if (window.confirm("Reiniciar e apagar as alterações deste cenário de demonstração?")) {
-    applyAction({ action: "reset" }, "Cenário reiniciado.", event.currentTarget);
+  if (window.confirm("Apagar as mudanças deste teste e começar de novo?")) {
+    applyAction({ action: "reset" }, "Teste reiniciado.", event.currentTarget);
   }
 });
 byId("suspend-all").addEventListener("click", (event) => {
-  applyAction({ action: "suspend_all_channels" }, "Todos os canais do cenário foram suspensos.", event.currentTarget);
+  applyAction({ action: "suspend_all_channels" }, "Todos os números do teste foram suspensos.", event.currentTarget);
 });
 refresh();

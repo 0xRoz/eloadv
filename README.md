@@ -1,113 +1,95 @@
-# EloADV — Verificação de contatos na advocacia
+# EloADV — Confira o contato do seu advogado
 
-O **EloADV** é uma iniciativa independente, com proposta de uso gratuito, para **clientes, advogados, advogadas e escritórios de advocacia no Brasil**. Ajuda a verificar o número que entrou em contato sobre um processo, um alvará ou um pedido de transferência, situações exploradas no **golpe do falso advogado**. [Campanha da Ordem dos Advogados do Brasil](https://www.oab.org.br/noticia/63063/oab-lanca-campanha-nacional-e-plataforma-de-verificacao-contra-golpe-do-falso-advogado)
+Recebeu uma mensagem no WhatsApp sobre seu processo? Confira o número antes de responder, enviar dados ou pagar. O EloADV ajuda a evitar o **golpe do falso advogado**. É um projeto independente, com proposta de uso gratuito, para clientes, advogados e escritórios no Brasil. [Orientações da OAB](https://www.oab.org.br/noticia/63063/oab-lanca-campanha-nacional-e-plataforma-de-verificacao-contra-golpe-do-falso-advogado)
 
-O cliente usa **Check** para consultar um número com a inscrição do profissional na **OAB** e a respectiva UF. Com um vínculo ativo, pode pedir uma confirmação específica por **Auth**. A jornada do cliente foi desenhada para o **WhatsApp**. O advogado administra seus canais e responde aos pedidos no **aplicativo Android**.
+![App EloADV com os números de atendimento e os pedidos do advogado](docs/images/eloadv-capa.webp)
 
-![Painel real do EloADV para Android com canais autorizados, clientes vinculados e uma solicitação de autenticação pendente](docs/images/eloadv-capa.webp)
+[Conferir número](#conferir-número) · [Confirmar conversa](#confirmar-conversa) · [Para advogados](#para-advogados)
 
-[Check no WhatsApp](#check-no-whatsapp) · [Aplicativo do advogado](#aplicativo-do-advogado) · [Pareamento](#pareamento-para-auth) · [Auth](#auth-para-confirmar-uma-conversa) · [OAB, Telegram e Stellar](#oab-whatsapp-telegram-e-stellar)
+## Conferir número
 
-[Painel do aplicativo em tema escuro](docs/images/android/painel-escuro.webp)
+Use **Conferir número** para saber se o advogado autorizou um telefone para atendimento.
 
-## Check no WhatsApp
+1. No WhatsApp do EloADV, escolha **Conferir número**.
+2. Informe o **número da OAB** do advogado, o **estado da inscrição** e o **telefone que mandou a mensagem**.
+3. Leia a resposta.
 
-Recebeu uma mensagem de um número novo dizendo que há uma novidade no seu processo? **Check** consulta a lista de canais autorizados para a inscrição profissional informada. Qualquer pessoa pode fazer a consulta, inclusive enquanto o advogado está offline.
+- **Número autorizado.** O advogado cadastrou e autorizou esse número.
+- **Número não confirmado.** Fale com o advogado por um telefone que você já conhece.
+- **Não foi possível conferir.** Confira os dados e tente de novo.
 
-1. Na conversa do EloADV, escolha **Verificar um contato**.
-2. Informe a inscrição do advogado na **OAB**, a **UF** de registro e o **número que entrou em contato**.
-3. Leia a situação daquele número antes de responder ou compartilhar dados.
+A consulta mostra só a resposta sobre aquele telefone. Se a mensagem pedir dinheiro, fale com seu advogado pelo número que você já usa.
 
-![Exemplo de consulta Check no WhatsApp e os três resultados possíveis](docs/images/eloadv-check-whatsapp.webp)
+![Exemplo de Conferir número no WhatsApp e as três respostas possíveis](docs/images/eloadv-check-whatsapp.webp)
 
-*Exemplo ilustrado de conversa do EloADV. A integração com o WhatsApp Business está prevista.* [Telas oficiais do menu interativo](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-list-messages) · [Captura de uma conversa comercial publicada pela Meta](https://about.fb.com/br/wp-content/uploads/sites/11/2024/06/PortugueseBR_WhatsApp_Conversation_Meta-Verified.png?resize=960%2C541&w=960)
-
-| Resposta | Como interpretar |
-| --- | --- |
-| **Canal autorizado** | O número consta no registro vigente para a OAB/UF consultada. |
-| **Canal não confirmado** | O registro não confirmou uma autorização para esse número. Fale com o advogado por um contato que você já conhece ou solicite Auth se houver um vínculo ativo. |
-| **Não foi possível verificar** | A consulta estava indisponível ou os dados precisam ser revisados. Confira o número, a OAB e a UF antes de tentar novamente. |
-
-O resultado do Check descreve o registro do número. Para confirmar o conteúdo de uma mensagem ou um pedido de transferência, converse com o advogado por um contato conhecido. [Orientações da OAB sobre o golpe do falso advogado](https://www.oab.org.br/noticia/63063/oab-lanca-campanha-nacional-e-plataforma-de-verificacao-contra-golpe-do-falso-advogado)
+*As conversas são exemplos. O atendimento pelo WhatsApp está em preparação.* [Exemplo de conversa publicado pela Meta](https://about.fb.com/br/wp-content/uploads/sites/11/2024/06/PortugueseBR_WhatsApp_Conversation_Meta-Verified.png?resize=960%2C541&w=960)
 
 <details>
 
-<summary>Ver a consulta em movimento</summary>
+<summary>Veja como conferir um número</summary>
 
-![Animação ilustrada do Check. O cliente escolhe verificar um contato, informa a OAB, a UF e o número e recebe a situação do canal](docs/images/eloadv-check.gif)
+![Animação do cliente escolhendo Conferir número, preenchendo os dados e lendo a resposta](docs/images/eloadv-check.gif)
 
 </details>
 
-## Aplicativo do advogado
+## Confirmar conversa
 
-1. **Cadastre-se no app** com CPF, OAB/UF, WhatsApp e senha. A confirmação do número é uma etapa do cadastro. A identidade profissional depende de verificação independente.
-2. Em **Meus canais**, adicione os números usados no atendimento, como o WhatsApp pessoal e o do escritório. Confirme o controle de cada número e autorize o canal que deverá aparecer como autorizado no Check.
-3. Em caso de perda ou comprometimento, **suspenda um canal** ou acione o **Modo emergência** para suspender todos. Consultas futuras passam a refletir a suspensão, que também revoga as confirmações vinculadas aos canais atingidos.
+Quer saber se é mesmo seu advogado falando com você? Aceite primeiro o convite dele. Depois que ele aprovar, você pode fazer um pedido.
 
-![Capturas reais do Android mostrando o cadastro profissional, a lista de canais autorizados e o estado após a suspensão](docs/images/eloadv-canais.webp)
+1. Escolha **Confirmar conversa** e informe o telefone que falou com você.
+2. O advogado confere se está usando aquele telefone. Depois responde se reconhece a conversa. Ele tem até cinco minutos para responder.
+3. Se ele confirmar, você vê o número, a hora e até quando a resposta vale.
 
-[Cadastro](docs/images/android/cadastro-claro.webp) · [Validação de identidade](docs/images/android/validacao-pendente-claro.webp) · [Canais autorizados](docs/images/android/canais-claro.webp) · [Canais suspensos](docs/images/android/canais-suspensos-claro.webp)
+O advogado também pode confirmar uma conversa feita por um número novo. Para autorizar esse número para outras consultas, ele precisa adicioná-lo em **Meus números**.
 
-## Pareamento para Auth
-
-O vínculo permite que o cliente peça a confirmação de uma conversa diretamente ao advogado que o atende.
-
-1. No app, o advogado abre **Clientes → Vincular cliente**, informa um apelido privado e gera um **convite por QR de uso único**, válido por dez minutos.
-2. O cliente aceita o convite pelo **WhatsApp**. O advogado confere quem aceitou e aprova o vínculo no app.
-3. Com o vínculo ativo, o cliente passa a poder escolher **Solicitar autenticação**. O advogado pode suspender o vínculo em **Meus clientes**.
-
-![Capturas reais do Android mostrando o QR de uso único e a lista privada de clientes com vínculos ativos](docs/images/eloadv-pareamento.webp)
-
-[Convite por QR](docs/images/android/pareamento-claro.webp) · [Lista de clientes](docs/images/android/clientes-claro.webp)
-
-## Auth para confirmar uma conversa
-
-Use **Auth** quando for importante confirmar que o advogado reconhece uma comunicação com você, inclusive se o número for novo. O pedido fica vinculado ao cliente e ao número consultado, com prazo de cinco minutos.
-
-| Cliente no WhatsApp | Advogado no app |
-| --- | --- |
-| Solicita Auth para o número que entrou em contato. | Abre o pedido com o apelido do cliente, o número e o prazo. |
-| Aguarda a decisão. | Comprova a origem pelo canal solicitado e autoriza ou recusa a comunicação. |
-| Recebe o resultado. Se confirmado, vê o número consultado, a plataforma, o horário da aprovação e a validade. | Pode consultar o estado da solicitação no histórico. |
-
-![Duas capturas reais do Android mostrando o pedido e a aprovação. Ao lado, uma resposta ilustrada no WhatsApp com número, horário e validade](docs/images/eloadv-auth.webp)
-
-[Solicitação recebida](docs/images/android/auth-temporario-claro.webp) · [Aprovação do advogado](docs/images/android/aprovacao-auth-claro.webp) · [Confirmação e validade](docs/images/android/auth-confirmado-escuro.webp)
-
-O pedido aceita uma decisão. Se o prazo terminar, fica **expirado**. Se a origem observada divergir, o resultado é **inconclusivo** e o outro número permanece privado. Um número fora do registro pode ser confirmado para aquele pedido. Para aparecer no Check, ele precisa passar pelo fluxo de autorização de canais.
+![O advogado lê o pedido no Android e o cliente recebe a resposta pelo WhatsApp](docs/images/eloadv-auth.webp)
 
 <details>
 
-<summary>Ver a confirmação no app em movimento</summary>
+<summary>Veja como confirmar uma conversa</summary>
 
-![Animação com capturas reais do Android. O advogado revisa a solicitação de um número fora do registro, aprova a origem correspondente e confere o resultado e a validade](docs/images/eloadv-auth.gif)
+![Animação com telas reais do Android mostrando o pedido, a decisão e até quando a confirmação vale](docs/images/eloadv-auth.gif)
 
 </details>
 
-## Privacidade e controle
+## Para advogados
 
-- **Consulta mínima.** A resposta pública do Check contém apenas a situação do número consultado. Para consultar, o cliente informa a OAB/UF e o número.
-- **Identidade e canal são verificações distintas.** O profissional precisa comprovar quem é e o controle dos canais que deseja autorizar.
-- **Confirmação limitada ao pedido.** O Auth depende de um vínculo vigente, do número observado e da decisão do advogado. A suspensão do vínculo bloqueia novas solicitações e invalida as confirmações ligadas a ele.
+- **Criar conta.** No app Android, informe CPF, OAB, estado, WhatsApp e senha. Sua identidade precisa ser conferida antes de liberar números reais.
+- **Meus números.** Adicione seus telefones e confirme quais usa para atender. Se perder um celular, suspenda o número. Para suspender todos, toque em **Ajustes → Perda ou roubo**.
+- **Convidar cliente.** Digite um nome que só você vê e crie um convite. Ele vale dez minutos e pode ser usado uma vez. Confirme quem aceitou antes de aprovar.
+- **Pedidos.** Veja quem quer confirmar uma conversa. Confira o número e responda.
 
-## OAB, WhatsApp, Telegram e Stellar
+![Telas do Android para criar conta, ver números autorizados e ver números suspensos](docs/images/eloadv-canais.webp)
 
-**Ordem dos Advogados do Brasil (OAB).** O Check usa a inscrição profissional e a UF para consultar os canais que o advogado autorizou no EloADV. Os serviços oficiais da OAB permitem conferir a inscrição e a identidade profissional. [Cadastro Nacional dos Advogados](https://consulta.oab.org.br/) · [ConfirmADV](https://confirmadv.oab.org.br/)
+![Telas do Android para fazer um convite e ver quem já pode pedir confirmação](docs/images/eloadv-pareamento.webp)
 
-<img src="docs/images/marcas/whatsapp.png" width="34" alt=""> **WhatsApp Business.** Canal principal previsto para o cliente consultar um número, aceitar convites, solicitar Auth e receber o resultado. [Central de marca do WhatsApp](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/)
+<details>
 
-<img src="docs/images/marcas/telegram.png" width="23" alt=""> **Telegram.** Canal adicional em avaliação para os fluxos de consulta e confirmação. [Marca oficial do Telegram](https://telegram.org/tour/screenshots)
+<summary>Veja as telas do app</summary>
 
-**Stellar e Soroban.** A verificação de provas de conhecimento zero (ZK) do Check está planejada para a Stellar Testnet, em um contrato Soroban. [Documentação do Soroban](https://developers.stellar.org/docs/build/smart-contracts/overview)
+[Cadastro](docs/images/android/cadastro-claro.webp) · [Confirmação de identidade](docs/images/android/validacao-pendente-claro.webp) · [Meus números](docs/images/android/canais-claro.webp) · [Números suspensos](docs/images/android/canais-suspensos-claro.webp) · [Convite](docs/images/android/pareamento-claro.webp) · [Clientes](docs/images/android/clientes-claro.webp) · [Pedido](docs/images/android/auth-temporario-claro.webp) · [Resposta](docs/images/android/aprovacao-auth-claro.webp) · [Conversa confirmada](docs/images/android/auth-confirmado-escuro.webp) · [Tema escuro](docs/images/android/painel-escuro.webp)
 
-A proposta para a **Stellar** é permitir a verificação de que um canal consta ou está ausente do registro autorizado, com uma prova vinculada à versão vigente desse registro. O desenho mantém a lista de contatos, os telefones e os documentos pessoais fora da rede. O **Auth** continua sendo a confirmação de uma conversa específica pelo advogado.
+</details>
 
-## Código e evidências
+## OAB e plataformas
 
-| Componente | O que contém |
-| --- | --- |
-| [Telas do aplicativo Android](docs/images/android/) | Capturas de uma interface nativa em Kotlin, Jetpack Compose e Material 3, renderizadas no emulador com dados fictícios. |
-| [Núcleo Rust](crates/core/) | Regras do registro, uso único dos convites, pareamento e decisão Auth. |
-| [API HTTP](docs/API.md) e [interface web](apps/web/) | Consulta Check e fluxos dos perfis de cliente e advogado. |
-| [Testes das regras](crates/core/tests/scenario.rs) e [testes HTTP](crates/api/tests/demo.rs) | Cobertura de suspensão, expiração, revogação do vínculo e origem divergente. |
-| [Marca do EloADV](docs/images/eloadv-marca.svg) | Escudo e elos do aplicativo em um único vetor. |
+**OAB.** O EloADV usa o número de inscrição e o estado para encontrar o cadastro certo. Para conferir a inscrição do profissional, use os [serviços oficiais da OAB](https://consulta.oab.org.br/) ou o [ConfirmADV](https://confirmadv.oab.org.br/).
+
+<img src="docs/images/marcas/whatsapp.png" width="34" alt=""> **WhatsApp.** Canal previsto para conferir números, aceitar convites e confirmar conversas.
+
+<img src="docs/images/marcas/telegram.png" width="23" alt=""> **Telegram.** Estamos avaliando esse canal para oferecer as mesmas opções.
+
+**Stellar.** Estamos estudando como conferir se a resposta sobre um número está certa sem publicar a lista de contatos nem os dados pessoais. [Sobre o Soroban na Stellar](https://developers.stellar.org/docs/build/smart-contracts/overview)
+
+<details>
+
+<summary>Código e testes</summary>
+
+As telas Android foram feitas em Kotlin e Jetpack Compose, com dados de exemplo. O plano para a Stellar prevê provas de conhecimento zero em um contrato Soroban.
+
+- [Núcleo em Rust](crates/core/) e [API](docs/API.md)
+- [Página web](apps/web/)
+- [Testes das regras](crates/core/tests/scenario.rs) e [testes da API](crates/api/tests/demo.rs)
+- [Marca do EloADV](docs/images/eloadv-marca.svg)
+
+</details>
