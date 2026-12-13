@@ -4,13 +4,13 @@ Recebeu uma mensagem no WhatsApp sobre seu processo? Confira o número antes de 
 
 ![App EloADV com os números de atendimento e os pedidos do advogado](docs/images/eloadv-capa.webp)
 
-[Conferir número](#conferir-número) · [Confirmar conversa](#confirmar-conversa) · [Para advogados](#para-advogados)
+**[Abrir o EloADV](https://eloadv.midnorth.com.br/)** · [Conferir número](#conferir-número) · [Confirmar conversa](#confirmar-conversa) · [Para advogados](#para-advogados) · [Provas na Stellar](#provas-na-stellar)
 
 ## Conferir número
 
 Use **Conferir número** para saber se o advogado autorizou um telefone para atendimento.
 
-1. No WhatsApp do EloADV, escolha **Conferir número**.
+1. Abra o EloADV e escolha **Conferir número**.
 2. Informe o **número da OAB** do advogado, o **estado da inscrição** e o **telefone que mandou a mensagem**.
 3. Leia a resposta.
 
@@ -22,7 +22,7 @@ A consulta mostra só a resposta sobre aquele telefone. Se a mensagem pedir dinh
 
 ![Exemplo de Conferir número no WhatsApp e as três respostas possíveis](docs/images/eloadv-check-whatsapp.webp)
 
-*As conversas são exemplos. O atendimento pelo WhatsApp está em preparação.* [Exemplo de conversa publicado pela Meta](https://about.fb.com/br/wp-content/uploads/sites/11/2024/06/PortugueseBR_WhatsApp_Conversation_Meta-Verified.png?resize=960%2C541&w=960)
+*Consulta ilustrada em uma conversa de exemplo no WhatsApp.* [Exemplo de conversa publicado pela Meta](https://about.fb.com/br/wp-content/uploads/sites/11/2024/06/PortugueseBR_WhatsApp_Conversation_Meta-Verified.png?resize=960%2C541&w=960)
 
 <details>
 
@@ -42,7 +42,7 @@ Quer saber se é mesmo seu advogado falando com você? Aceite primeiro o convite
 
 O advogado também pode confirmar uma conversa feita por um número novo. Para autorizar esse número para outras consultas, ele precisa adicioná-lo em **Meus números**.
 
-![O advogado lê o pedido no Android e o cliente recebe a resposta pelo WhatsApp](docs/images/eloadv-auth.webp)
+![Telas do Android e uma conversa ilustrada no WhatsApp mostram como confirmar um pedido](docs/images/eloadv-auth.webp)
 
 <details>
 
@@ -75,17 +75,27 @@ O advogado também pode confirmar uma conversa feita por um número novo. Para a
 
 **OAB.** O EloADV usa o número de inscrição e o estado para encontrar o cadastro certo. Para conferir a inscrição do profissional, use os [serviços oficiais da OAB](https://consulta.oab.org.br/) ou o [ConfirmADV](https://confirmadv.oab.org.br/).
 
-<img src="docs/images/marcas/whatsapp.png" width="34" alt=""> **WhatsApp.** Canal previsto para conferir números, aceitar convites e confirmar conversas.
+<img src="docs/images/marcas/whatsapp.png" width="34" alt=""> **WhatsApp.** Se receber uma mensagem sobre seu processo, abra o EloADV e confira o telefone que entrou em contato.
 
-<img src="docs/images/marcas/telegram.png" width="23" alt=""> **Telegram.** Estamos avaliando esse canal para oferecer as mesmas opções.
+<img src="docs/images/marcas/telegram.png" width="23" alt=""> **Telegram.** Se você tiver o telefone de quem enviou a mensagem, use a mesma consulta.
 
-**Stellar.** Estamos estudando como conferir se a resposta sobre um número está certa sem publicar a lista de contatos nem os dados pessoais. [Sobre o Soroban na Stellar](https://developers.stellar.org/docs/build/smart-contracts/overview)
+## Provas na Stellar
+
+O EloADV usa **provas de conhecimento zero** para comprovar se um telefone faz parte de um registro de atendimento. A prova mantém os números como dados privados e permite verificar a resposta da consulta. O verificador Soroban foi implantado com o Caatinga na testnet da Stellar. [Ver contrato no Stellar Lab](https://lab.stellar.org/r/testnet/contract/CCYC6ACNPLRRGHX4EBF6OLSH2GDM5XLWKSA7QGEZN3IMGIDTMLPNI35W)
+
+| Caso na testnet | Resultado da prova | Transação |
+| --- | --- | --- |
+| Número autorizado | Aceita | [Ledger 6229665](https://stellar.expert/explorer/testnet/tx/5d24ee2c97486c33b90e31db9ff1994263af40eb7c992da384cedef789ccae3b) |
+| Número sem confirmação | Aceita | [Ledger 6229666](https://stellar.expert/explorer/testnet/tx/f994d3f47e5c1ad35ddfe1d852c35aff35820a19e4d15682199e03ba580212f4) |
+| Resultado adulterado | Rejeitada | [Ledger 6229667](https://stellar.expert/explorer/testnet/tx/de9f6f8b5ecda2c4a5bd0fa30ba9d34e3357242ffd82d9c0bcfbe790df976319) |
+
+A prova de um número sem confirmação é válida quando comprova que o número está fora do registro. Alterar a resposta de uma prova existente faz o verificador rejeitá-la. Os três casos usaram dados fictícios. [Circuito, testes e detalhes da verificação](zk/)
 
 <details>
 
 <summary>Código e testes</summary>
 
-As telas Android foram feitas em Kotlin e Jetpack Compose, com dados de exemplo. O plano para a Stellar prevê provas de conhecimento zero em um contrato Soroban.
+O backend Rust atende a interface web. As telas Android foram feitas em Kotlin e Jetpack Compose. O circuito em Circom e o contrato Soroban verificam as provas com dados de exemplo na testnet.
 
 - [Núcleo em Rust](crates/core/) e [API](docs/API.md)
 - [Página web](apps/web/)

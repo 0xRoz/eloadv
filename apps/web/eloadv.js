@@ -58,8 +58,31 @@ function actionButton(label, action, message, kind) {
   return node;
 }
 
+function icon(name) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  const use = document.createElementNS(namespace, "use");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", "#icon-" + name);
+  svg.append(use);
+  return svg;
+}
+
+function featureIcon(name, extraClass = "") {
+  const tile = element("span", ("feature-icon " + extraClass).trim());
+  tile.append(icon(name));
+  return tile;
+}
+
 function tag(label) {
-  return element("span", ("tag " + label[1]).trim(), label[0]);
+  const [title, state] = label;
+  const badge = element("span", ("tag " + state).trim());
+  if (state === "good") badge.append(icon("check"));
+  if (state === "wait") badge.append(icon("clock"));
+  if (state === "stop") badge.append(icon("alert"));
+  badge.append(document.createTextNode(title));
+  return badge;
 }
 
 function formattedDate(seconds) {
@@ -215,18 +238,20 @@ function renderOverview(lawyer) {
   }
 }
 
-function record(title, label) {
+function record(title, label, symbol) {
   const node = element("div", "record");
-  const heading = element("div", "record-header");
-  heading.append(element("h3", null, title), tag(label));
-  node.append(heading);
+  const header = element("div", "record-header");
+  const heading = element("div", "record-heading");
+  heading.append(featureIcon(symbol), element("h3", null, title));
+  header.append(heading, tag(label));
+  node.append(header);
   return node;
 }
 
 function renderChannels() {
   byId("registration").textContent = "OAB de teste " + demo.registration + " / " + demo.region;
   const cards = demo.channels.map((channel) => {
-    const card = record(channel.number, channelLabels[channel.status]);
+    const card = record(channel.number, channelLabels[channel.status], "message");
     const actions = element("div", "actions");
     const channel_id = channel.id;
     if (channel.status === "pending" || channel.status === "suspended") {
@@ -321,7 +346,7 @@ function renderAuth(lawyer) {
 }
 
 function renderRequest(request, lawyer) {
-  const card = record(lawyer ? request.number : "Pedido " + request.id, authLabels[request.status]);
+  const card = record(lawyer ? request.number : "Pedido " + request.id, authLabels[request.status], "shield");
   card.append(element("p", null, "Pedido enviado em " + formattedDate(request.created_at)));
   if (request.status === "pending") {
     card.append(element("p", null, "Prazo para responder: " + formattedDate(request.expires_at)));
@@ -410,7 +435,13 @@ byId("check-form").addEventListener("submit", async (event) => {
     submit.disabled = false;
   }
   const [label, details] = checkLabels[result];
-  output.replaceChildren(element("h3", null, label), element("p", null, details));
+  const response = element("div", "check-response " + result);
+  response.append(
+    featureIcon(result === "authorized" ? "check" : "alert", "result-icon"),
+    element("h3", null, label),
+    element("p", null, details),
+  );
+  output.replaceChildren(response);
 });
 
 document.addEventListener("click", (event) => {
@@ -437,4 +468,35 @@ byId("reset-demo").addEventListener("click", (event) => {
 byId("suspend-all").addEventListener("click", (event) => {
   applyAction({ action: "suspend_all_channels" }, "Todos os números do teste foram suspensos.", event.currentTarget);
 });
+function setUpTheme() {
+  const toggle = byId("theme-toggle");
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference = null;
+  try {
+    const saved = window.localStorage.getItem("eloadv-theme");
+    if (saved === "light" || saved === "dark") preference = saved;
+  } catch {
+    // The theme still works for this tab when storage is unavailable.
+  }
+
+  function applyTheme() {
+    const theme = preference ?? (systemTheme.matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    toggle.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
+  }
+
+  toggle.addEventListener("click", () => {
+    preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      window.localStorage.setItem("eloadv-theme", preference);
+    } catch {
+      // Keep the selection in this tab.
+    }
+    applyTheme();
+  });
+  systemTheme.addEventListener?.("change", applyTheme);
+  applyTheme();
+}
+
+setUpTheme();
 refresh();

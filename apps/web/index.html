@@ -2,35 +2,83 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>EloADV | Demonstração</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>EloADV | Confira o contato do seu advogado</title>
   <link rel="stylesheet" href="/assets/eloadv.css">
   <script src="/assets/eloadv.js" defer></script>
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="/" data-view="overview">
-        <span class="brand-mark" aria-hidden="true">E</span>
-        <span>Elo<span class="brand-accent">ADV</span></span>
-      </a>
-      <nav class="navigation" aria-label="Navegação principal">
-        <button class="nav-link" type="button" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Início</button>
-        <button class="nav-link" type="button" data-view="channels"><span aria-hidden="true">≋</span> Meus números</button>
-        <button class="nav-link" type="button" data-view="pairing"><span aria-hidden="true">↔</span> Convites</button>
-        <button class="nav-link" type="button" data-view="auth"><span aria-hidden="true">◇</span> Confirmar conversa</button>
-        <button class="nav-link" type="button" data-view="check"><span aria-hidden="true">✓</span> Conferir número</button>
-      </nav>
-      <div class="side-footer">
-        <p><span class="demo-dot" aria-hidden="true"></span> Modo de teste</p>
-        <button class="text-button" id="reset-demo" type="button" disabled>Recomeçar o teste</button>
-      </div>
-    </aside>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-brand" viewBox="0 0 40 40">
+      <path fill="#2563EB" d="M20,2 L35,8 V20 C35,28 28,34 20,38 C12,34 5,28 5,20 V8 Z"/>
+      <g transform="rotate(-40 20 20)" fill="none" stroke="#FFFFFF" stroke-width="2.8">
+        <path d="M14,15 H18 A5,5 0 0,1 18,25 H14 A5,5 0 0,1 14,15 Z"/>
+        <path d="M22,15 H26 A5,5 0 0,1 26,25 H22 A5,5 0 0,1 22,15 Z"/>
+      </g>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3A8.5 8.5 0 1 1 21 11.5Z"/>
+    </symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24">
+      <circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2M16.5 3.8a3.5 3.5 0 0 1 0 6.5M21.5 20v-2a4 4 0 0 0-3-3.9"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="m12 22 4-2.5a9.5 9.5 0 0 0 4.5-8V6L12 2.5 3.5 6v5.5a9.5 9.5 0 0 0 4.5 8z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
+    </symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    </symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24">
+      <path d="M4 11a8 8 0 1 1 2 6.4M4 11V5m0 6h6"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12m0 4h.01"/>
+    </symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24">
+      <path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M13.5 3v5.5H19M9 12h6m-6 4h6"/>
+    </symbol>
+  </svg>
 
-    <div class="workspace">
-      <header class="topbar">
-        <span>Dados de exemplo</span>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <header class="app-header">
+    <div class="header-inner layout-width">
+      <a class="brand" href="/" data-view="overview" aria-label="EloADV, início">
+        <svg class="brand-mark" aria-hidden="true"><use href="#icon-brand"/></svg>
+        <span>EloADV</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro">
+          <svg class="icon theme-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+          <svg class="icon theme-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+        </button>
+        <button class="reset-button" id="reset-demo" type="button" aria-label="Recomeçar o teste" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>
+          <span>Recomeçar o teste</span>
+        </button>
+      </div>
+    </div>
+    <div class="test-bar">
+      <div class="test-inner layout-width">
+        <p class="test-label"><strong>Modo de teste</strong><span>Dados de exemplo</span></p>
         <div class="role-picker">
           <span id="role-label">Perfil de teste</span>
           <div class="segmented" role="group" aria-labelledby="role-label">
@@ -38,120 +86,173 @@
             <button type="button" data-role="client" aria-pressed="false" disabled>Cliente</button>
           </div>
         </div>
-      </header>
+      </div>
+    </div>
+  </header>
 
-      <main class="content" id="main">
-        <div class="page-heading">
-          <h1 id="page-title" tabindex="-1">Início</h1>
-          <p id="page-description">Veja seus números, convites e pedidos de teste.</p>
-        </div>
-        <noscript><p class="notice error">Ative o JavaScript do navegador para usar a demonstração.</p></noscript>
-        <p class="notice" id="notice" role="status" aria-atomic="true" hidden></p>
+  <div class="workspace layout-width">
+    <nav class="navigation" aria-label="Navegação principal">
+      <button class="nav-link" type="button" data-view="overview" aria-current="page">
+        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg></span>
+        <span>Início</span>
+      </button>
+      <button class="nav-link" type="button" data-view="channels">
+        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg></span>
+        <span>Meus números</span>
+      </button>
+      <button class="nav-link" type="button" data-view="pairing">
+        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#icon-people"/></svg></span>
+        <span>Convites</span>
+      </button>
+      <button class="nav-link" type="button" data-view="auth">
+        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+        <span>Confirmar conversa</span>
+      </button>
+      <button class="nav-link" type="button" data-view="check">
+        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></span>
+        <span>Conferir número</span>
+      </button>
+    </nav>
 
-        <section id="overview" class="screen">
+    <main class="content" id="main">
+      <div class="page-heading">
+        <h1 id="page-title" tabindex="-1">Início</h1>
+        <p id="page-description">Veja seus números, convites e pedidos de teste.</p>
+      </div>
+      <noscript><p class="notice error">Ative o JavaScript do navegador para usar os dados de exemplo.</p></noscript>
+      <p class="notice" id="notice" role="status" aria-atomic="true" hidden></p>
+
+      <section id="overview" class="screen">
+        <article class="hero">
+          <div class="hero-content">
+            <span class="feature-icon hero-icon">
+              <svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>
+            </span>
+            <h2>Confira um número</h2>
+            <p>Veja se o advogado autorizou o telefone antes de responder à mensagem.</p>
+            <button type="button" class="button light" data-view="check">
+              Conferir número
+              <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+            </button>
+          </div>
           <div class="summary" id="summary" aria-label="Resumo do teste">
             <p>Carregando…</p>
           </div>
-          <div class="overview-grid">
-            <article class="card check-feature">
-              <h2>Confira um número</h2>
-              <p>Use os dados de exemplo para ver como funciona.</p>
+        </article>
+        <div class="overview-grid">
+          <article class="card overview-card">
+            <span class="feature-icon">
+              <svg class="icon" aria-hidden="true"><use href="#icon-people"/></svg>
+            </span>
+            <div>
+              <h2 id="next-title">Convide um cliente</h2>
+              <p class="support" id="next-description">Aceite um convite para testar a confirmação de conversa.</p>
+              <button type="button" class="button secondary" id="next-pairing" data-view="pairing">Abrir convites</button>
+            </div>
+          </article>
+          <article class="card overview-card">
+            <span class="feature-icon">
+              <svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>
+            </span>
+            <div>
+              <h2>Exemplo de consulta</h2>
               <dl class="example">
                 <div><dt>OAB e estado</dt><dd>DEMO-1001 / SP</dd></div>
                 <div><dt>Número de teste</dt><dd>+55 (00) 00000-0001</dd></div>
               </dl>
-              <button type="button" class="button light" data-view="check">Conferir número</button>
-            </article>
-            <article class="card next-feature">
-              <h2 id="next-title">Convide um cliente</h2>
-              <p id="next-description">Aceite um convite para testar a confirmação de conversa.</p>
-              <button type="button" class="button secondary" id="next-pairing" data-view="pairing">Abrir convites</button>
-            </article>
-          </div>
-        </section>
+            </div>
+          </article>
+        </div>
+      </section>
 
-        <section id="channels" class="screen" hidden>
-          <div class="columns">
-            <article class="card">
+      <section id="channels" class="screen" hidden>
+        <div class="columns channels-columns">
+          <article class="records-card">
+            <div class="section-intro">
               <h2>Números de atendimento</h2>
               <p class="support" id="registration"></p>
-              <div class="record-list" id="channel-list"></div>
-            </article>
-            <div class="stack">
-              <article class="card">
-                <h2>Adicionar número</h2>
-                <form id="channel-form" class="stack">
-                  <label for="channel-number">Número de teste</label>
-                  <input id="channel-number" name="number" type="tel" value="+55 (00) 00000-0002" maxlength="32" required aria-describedby="channel-example" autocomplete="off">
-                  <p class="field-help" id="channel-example">Troque os quatro últimos números para cadastrar outro exemplo.</p>
-                  <button type="submit" class="button">Cadastrar número</button>
-                </form>
-              </article>
-              <article class="card emergency">
-                <h2>Perda ou roubo</h2>
-                <p>Seus números deixam de aparecer como autorizados no teste.</p>
-                <button type="button" id="suspend-all" class="button danger">Suspender todos</button>
-              </article>
             </div>
-          </div>
-        </section>
-
-        <section id="pairing" class="screen" hidden>
-          <article id="pairing-card" class="card narrow"></article>
-        </section>
-
-        <section id="auth" class="screen" hidden>
-          <div id="client-auth-form" hidden>
-            <article class="card narrow">
-              <h2>Fazer um pedido</h2>
-              <form id="auth-form" class="stack">
-                <label for="auth-number">Número que mandou a mensagem</label>
-                <input id="auth-number" name="number" type="tel" value="+55 (00) 00000-0001" maxlength="32" required autocomplete="off">
-                <button type="submit" class="button">Pedir confirmação</button>
+            <div class="record-list" id="channel-list"></div>
+          </article>
+          <div class="stack">
+            <article class="card">
+              <h2>Adicionar número</h2>
+              <form id="channel-form" class="stack">
+                <label for="channel-number">Número de teste</label>
+                <input id="channel-number" name="number" type="tel" value="+55 (00) 00000-0002" maxlength="32" required aria-describedby="channel-example" autocomplete="off">
+                <p class="field-help" id="channel-example">Troque os quatro últimos números para cadastrar outro exemplo.</p>
+                <button type="submit" class="button">Cadastrar número</button>
               </form>
             </article>
+            <article class="card emergency">
+              <h2>Perda ou roubo</h2>
+              <p>Seus números deixam de aparecer como autorizados no teste.</p>
+              <button type="button" id="suspend-all" class="button danger">Suspender todos</button>
+            </article>
           </div>
-          <article class="card">
-            <div class="section-heading">
-              <h2 id="auth-list-title">Pedidos recebidos</h2>
-              <button type="button" id="refresh-auth" class="button secondary">Atualizar</button>
-            </div>
-            <div class="record-list" id="auth-list"></div>
-          </article>
-        </section>
+        </div>
+      </section>
 
-        <section id="check" class="screen" hidden>
-          <div class="columns">
-            <article class="card">
-              <h2>Dados da consulta</h2>
-              <form id="check-form" class="stack">
-                <div class="input-row">
-                  <div class="field">
-                    <label for="check-registration">Número da OAB</label>
-                    <input id="check-registration" name="registration" value="DEMO-1001" maxlength="9" required autocomplete="off">
-                  </div>
-                  <div class="field">
-                    <label for="check-region">Estado</label>
-                    <input id="check-region" name="region" value="SP" maxlength="2" required autocomplete="off">
-                  </div>
+      <section id="pairing" class="screen" hidden>
+        <article id="pairing-card" class="card narrow"></article>
+      </section>
+
+      <section id="auth" class="screen" hidden>
+        <div id="client-auth-form" hidden>
+          <article class="card narrow">
+            <h2>Fazer um pedido</h2>
+            <form id="auth-form" class="stack">
+              <label for="auth-number">Número que mandou a mensagem</label>
+              <input id="auth-number" name="number" type="tel" value="+55 (00) 00000-0001" maxlength="32" required autocomplete="off">
+              <button type="submit" class="button">Pedir confirmação</button>
+            </form>
+          </article>
+        </div>
+        <article class="records-card narrow">
+          <div class="section-heading">
+            <h2 id="auth-list-title">Pedidos recebidos</h2>
+            <button type="button" id="refresh-auth" class="button secondary">Atualizar</button>
+          </div>
+          <div class="record-list" id="auth-list"></div>
+        </article>
+      </section>
+
+      <section id="check" class="screen" hidden>
+        <div class="columns">
+          <article class="card">
+            <h2>Dados da consulta</h2>
+            <form id="check-form" class="stack">
+              <div class="input-row">
+                <div class="field">
+                  <label for="check-registration">Número da OAB</label>
+                  <input id="check-registration" name="registration" value="DEMO-1001" maxlength="9" required autocomplete="off">
                 </div>
                 <div class="field">
-                  <label for="check-number">Número que mandou a mensagem</label>
-                  <input id="check-number" name="number" type="tel" value="+55 (00) 00000-0001" maxlength="32" required autocomplete="off">
+                  <label for="check-region">Estado</label>
+                  <input id="check-region" name="region" value="SP" maxlength="2" required autocomplete="off">
                 </div>
-                <button type="submit" class="button">Conferir</button>
-              </form>
-            </article>
-            <article class="card check-output">
-              <h2>Resposta</h2>
-              <div id="check-result" role="status" aria-atomic="true">
+              </div>
+              <div class="field">
+                <label for="check-number">Número que mandou a mensagem</label>
+                <input id="check-number" name="number" type="tel" value="+55 (00) 00000-0001" maxlength="32" required autocomplete="off">
+              </div>
+              <button type="submit" class="button">Conferir</button>
+            </form>
+          </article>
+          <article class="card check-output">
+            <h2>Resposta</h2>
+            <div id="check-result" role="status" aria-atomic="true">
+              <div class="check-response">
+                <span class="feature-icon result-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                </span>
                 <p>Preencha os dados e toque em Conferir.</p>
               </div>
-            </article>
-          </div>
-        </section>
-      </main>
-    </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
   </div>
 
   <template id="invite-form">
