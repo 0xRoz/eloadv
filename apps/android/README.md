@@ -1,6 +1,6 @@
 # EloADV para Android
 
-Aplicativo nativo em Kotlin, Jetpack Compose e Material 3 para o advogado cadastrar números de atendimento, convidar clientes e responder a pedidos de confirmação. O tema claro e escuro usa a mesma marca e a mesma paleta da [interface web](https://eloadv.midnorth.com.br/).
+Aplicativo nativo em Kotlin, Jetpack Compose e Material 3 para o advogado cadastrar números de atendimento, convidar clientes e responder a pedidos de confirmação. O tema claro e escuro segue a identidade do EloADV, com o escudo e a paleta azul da [interface web no repositório](../web/).
 
 ![Números de atendimento no aplicativo Android](../../docs/images/android/canais-claro.webp)
 
