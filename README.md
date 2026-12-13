@@ -99,6 +99,7 @@ O backend Rust atende a interface web. As telas Android foram feitas em Kotlin e
 
 - [Núcleo em Rust](crates/core/) e [API](docs/API.md)
 - [Página web](apps/web/)
+- [Aplicativo Android em Kotlin](apps/android/)
 - [Testes das regras](crates/core/tests/scenario.rs) e [testes da API](crates/api/tests/demo.rs)
 - [Marca do EloADV](docs/images/eloadv-marca.svg)
 
